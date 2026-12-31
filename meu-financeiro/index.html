@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0b1020">
   <title>Meu Financeiro</title>
-  <meta name="app-version" content="parcelas-20261230.1">
+  <meta name="app-version" content="parcelas-20261231.2">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <meta name="mobile-web-app-capable" content="yes">
@@ -112,45 +112,91 @@
 #dashboard .dashboard-grid .panel.wide{grid-column:1/-1}
 @media(max-width:650px){.finance-category-list{grid-template-columns:1fr}.finance-category-panel .panel-head{align-items:flex-start;flex-wrap:wrap}}
 
-#plans{margin:20px 0;padding:clamp(13px,2vw,26px);background:var(--surface);border:1px solid var(--line);border-radius:22px;font-variant-numeric:tabular-nums;min-width:0;container-type:inline-size}
-#plans .pl-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:15px}
-#plans h2{font-size:21px;margin:0 auto 0 0}
-#plans :is(button,select,input){border:1px solid var(--line);border-radius:12px;color:var(--text);background:var(--surface-3);padding:10px;font-size:14px;min-height:42px;max-width:100%;width:auto}
-#plans input{flex:1;min-width:130px}
-#plans button:hover,#plans summary:hover{background:#21304d}
-#plans button[data-step]{min-width:42px}
-#pl-month{min-width:155px;text-align:center;font-size:15px}
-#plans [data-step="0"]{margin-left:auto}
-#plans small,#plans p{font-size:13px;color:#abbad2;display:block;line-height:1.5;margin:4px 0}
-#plans .pl-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-#plans .pl-stats div{background:var(--surface-3);padding:14px;border-radius:15px;overflow-wrap:anywhere}
-#plans .pl-stats b{font-size:clamp(17px,3cqw,25px)}
-#plans .pl-stats div:first-child{background:linear-gradient(120deg,#4935ae,#6541cf)}
-#plans .pl-stats div:first-child small{color:#eeeaff}
-#plans .pl-chart{display:flex;gap:6px;overflow:auto;padding:14px 0}
-#plans .pl-chart button{flex:1 0 98px;background:transparent;border-color:transparent;font-size:12px;display:grid;justify-items:center;align-items:end;gap:8px;grid-template-rows:18px 78px 18px;white-space:nowrap;padding:6px}
-#plans .pl-chart button:is(:hover,[aria-pressed=true]){background:#172d43;border-color:#33536d;color:#67e8f9}
-#plans .pl-chart i{width:65%;background:linear-gradient(#a99afc,#6551d2);border-radius:7px 7px 2px 2px}
-#plans .pl-chart [aria-pressed=true] i{background:linear-gradient(#67e8f9,#0891b2)}
-#plans p{margin:10px 0 18px}
-#plans details{border-top:1px solid var(--line)}
-#plans summary{cursor:pointer;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr 16px;align-items:center;gap:14px;padding:15px 4px;font-size:15px;overflow-wrap:anywhere}
-#plans summary::-webkit-details-marker{display:none}
-#plans summary:after{content:'⌄';color:var(--cyan)}
-#plans details[open] summary:after{transform:rotate(180deg)}
-#plans .pl-track{height:7px;background:#30405a;border-radius:6px;overflow:hidden;margin-top:8px}
-#plans .pl-track i{display:block;height:100%;background:linear-gradient(90deg,#8072ff,#22d3ee)}
-#plans .pl-line{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:10px;border-radius:8px}
-#plans .pl-now{background:#163447;color:#67e8f9}
-@container (max-width:650px){
- #plans .pl-stats{grid-template-columns:1fr 1fr}
- #plans .pl-stats div:first-child{grid-column:1/-1}
- #plans .pl-stats div{padding:10px}
- #plans summary{grid-template-columns:1fr 1fr;gap:8px}
- #plans summary:after{display:none}
- #plans summary>div:first-child b:after{content:' ⌄';color:var(--cyan)}
- #plans .pl-head select{flex:auto}
+#plans{margin:18px 0;padding:clamp(14px,2vw,26px);background:var(--surface);border:1px solid var(--line);border-radius:22px;container-type:inline-size;scroll-margin-top:14px;min-width:0}
+:is(#plans,#pc-form){font-variant-numeric:tabular-nums;--accent:#60e3ed;--dim:#b1c0d8}
+:is(#plans,#pc-form) :is(h2,h3,p){margin:0;line-height:1.4}
+#plans h2{font-size:22px}
+:is(#plans,#pc-form) h3{font-size:18px;margin:9px 0}
+:is(#plans,#pc-form) :is(small,p){display:block;color:var(--dim);font-size:13px;line-height:1.55;margin:5px 0}
+:is(#plans,#pc-form) p{margin:12px 0;font-size:14px}
+.pc-row,.pc-actions,.pc-line,.pc-note{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pc-row,.pc-note,.pc-line{justify-content:space-between}
+.pc-row>*{min-width:0}
+.pc-actions{gap:7px}
+#plans :is(button,input,select),#pc-form [data-mode]{border-radius:11px;border:1px solid #304362;background:#16243b;color:var(--text);font-size:14px;font-weight:550;padding:10px 14px;min-height:42px;width:auto;max-width:100%}
+#plans button:hover,#plans summary:hover,#pc-form [data-mode]:hover{background-color:#223756}
+#plans .pc-main{background:#7153f3;border-color:#907bff;color:white}
+#plans .pc-main:hover{background:#6042d4}
+#plans .pc-selected,#pc-form .pc-selected{color:var(--accent);border-color:#38778e;background:#113144}
+.pc-welcome,.pc-stats{display:grid;gap:14px;margin:20px 0 0;grid-template-columns:1fr 1fr;align-items:center}
+.pc-welcome>div:first-child{max-width:480px}
+.pc-kicker{font-size:11px;letter-spacing:1.25px;font-weight:750;color:var(--accent);text-transform:uppercase}
+.pc-example,.pc-stats>div,#pc-preview,.pc-break{border:1px solid #293c5d;border-radius:16px;background:#131f35;padding:18px;overflow-wrap:anywhere}
+.pc-example{background:linear-gradient(125deg,#272453,#14233c);padding:22px}
+.pc-segments{display:flex;gap:5px;margin:16px 0}
+.pc-segments i{flex:1;height:9px;border-radius:4px;background:#405075}
+.pc-segments i:nth-child(-n+2){background:#9281fc}
+.pc-segments i:nth-child(3){background:var(--accent)}
+.pc-nav{margin-top:15px}
+.pc-nav b{min-width:155px;text-align:center;font-size:15px}
+#plans .pc-arrow{font-size:22px;line-height:1;width:42px}
+.pc-stats{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;margin-top:12px}
+.pc-stats>div:first-child{background:linear-gradient(115deg,#4935aa,#6243cc);border-color:#8064ec}
+#plans .pc-stats>div:first-child small{color:#f1ecff}
+.pc-stats strong{font-size:clamp(19px,3cqw,28px)}
+.pc-note{padding:10px 14px;background:#103036;color:#75eedb;font-size:14px;border-radius:12px;margin:14px 0}
+#plans .pc-note button{padding:6px 10px;min-height:34px;background:transparent;border-color:#33706c}
+.pc-forecast{margin:18px 0;padding-bottom:14px;border-bottom:1px solid var(--line)}
+:is(#plans,#pc-form) summary{cursor:pointer;font-weight:650;font-size:15px}
+.pc-chart{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:12px}
+#plans .pc-chart button{display:grid;gap:8px;text-align:left;min-width:0;padding:12px;background:#111d31;overflow-wrap:anywhere;font-size:13px}
+#plans .pc-chart button:is(:hover,[aria-pressed=true]){background:#163344;color:var(--accent);border-color:#358599}
+.pc-chart i,.pc-progress{height:7px;background:#31415d;border-radius:6px;overflow:hidden}
+.pc-chart i:before,.pc-progress i{content:'';display:block;height:100%;width:var(--pct);background:#a28cff;border-radius:6px}
+.pc-chart [aria-pressed=true] i:before,.pc-progress i{background:var(--accent)}
+.pc-tabs{margin:14px 0;scroll-margin-top:14px}
+#plans .pc-tabs button{font-size:13px;padding:8px 12px}
+.pc-buy{border-top:1px solid var(--line)}
+#plans .pc-buy summary{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr auto;gap:16px;align-items:center;padding:15px 6px;overflow-wrap:anywhere;font-weight:500}
+.pc-buy summary::-webkit-details-marker{display:none}
+.pc-progress{margin-top:8px}
+.pc-link{color:var(--accent);font-size:13px}
+.pc-link:after{content:'Ver parcelas ↓'}
+.pc-buy[open] .pc-link:after{content:'Recolher ↑'}
+.pc-break{margin-bottom:14px;font-size:14px}
+.pc-line{padding:10px 6px;border-bottom:1px solid #263750;font-size:13px}
+.pc-line>*{flex:1}
+.pc-line b{text-align:right}
+.pc-current{background:#123848;color:var(--accent)}
+#pc-form .field{font-size:14px;color:#dae3f3}
+#pc-preview{margin:15px 0;color:#d6e2f2;font-size:14px}
+#pc-save:disabled{opacity:.5;cursor:default}
+@container(max-width:800px){
+ .pc-welcome{grid-template-columns:1fr}
+ .pc-chart{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #plans .pc-buy summary{grid-template-columns:1fr 1fr;gap:8px}
+ .pc-link{grid-column:1/-1}
+ .pc-stats{gap:8px}
+ .pc-stats>div{padding:10px}
 }
+@container(max-width:520px){
+ .pc-stats{grid-template-columns:1fr 1fr}
+ .pc-stats>div:first-child{grid-column:1/-1}
+ .pc-row>.pc-actions{width:100%}
+ .pc-actions>*{flex:auto;min-width:0}
+ #plans .pc-actions :is(input,select){width:100%}
+ .pc-nav .pc-actions{justify-content:space-between}
+ .pc-nav .pc-arrow{flex:none}
+ .pc-nav b{min-width:0}
+ .pc-chart{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pc-break{padding:9px}
+ .pc-line{font-size:12px;gap:4px}
+ .pc-line span:first-child{flex:0 0 35px}
+ .pc-line span:nth-child(3){display:none}
+ .pc-line span:nth-child(2){flex:0 0 70px}
+}
+@media(max-width:520px){#pc-form .pc-actions button{flex:1;padding:8px;font-size:13px}#pc-form .form-grid{grid-template-columns:1fr}#pc-form input,#pc-form select{font-size:16px}}
+
 </style></head>
 <body>
 <div id="cloudAuthGate" class="cloud-auth-gate">
@@ -320,14 +366,7 @@
     <section id="cards" class="page">
       <div class="section-toolbar"><p>Limite, fechamento, vencimento e parcelas.</p><button class="primary-btn" data-open="card"><i data-lucide="plus"></i>Novo cartão</button></div>
       <div id="creditCards" class="card-grid"></div>
-<div id="plans">
-  <div class="pl-head"><h2>Compras parceladas</h2><select id="pl-card" aria-label="Filtrar cartão"></select></div>
-  <div class="pl-head"><button data-step="-1" aria-label="Mês anterior">‹</button><strong id="pl-month"></strong><button data-step="1" aria-label="Próximo mês">›</button><button data-step="0">Hoje</button></div>
-  <div id="pl-results" aria-live="polite">Buscando parcelas…</div>
-  <div class="pl-head"><input id="pl-search" type="search" placeholder="Buscar compra" aria-label="Buscar compra"><select id="pl-sort" aria-label="Ordenar compras"><option value="balance">Maior saldo</option><option value="due">Maior parcela no mês</option><option value="end">Terminam primeiro</option></select></div>
-  <div id="pl-list"></div>
-</div>
-
+<div id="plans">Buscando parcelas…</div>
     </section>
 
     <section id="calendar" class="page calendar-page">
@@ -1034,117 +1073,245 @@ async function loadAccounts() {
 }
 
 const plansPanel = (() => {
-  const root = document.getElementById('plans');
-  const el = name => root.querySelector('#pl-' + name);
-  const brl = cents => money(cents / 100);
-  const sum = rows => rows.reduce((s,r) => s + r.cents, 0);
-  const short = key => monthKeyLabel(key).slice(0,3) + '/' + key.slice(2,4);
-  const dateBR = iso => iso.slice(0,10).split('-').reverse().join('/');
-  let month = currentMonthKey(), rows = [], ticket = 0;
-
-  const purchases = n => n + (n === 1 ? ' compra' : ' compras');
-  function render() {
-    el('month').textContent = monthKeyLabel(month);
-    const groups = new Map(), totals = new Map();
-    for (const row of rows) {
-      if (el('card').value && row.card !== el('card').value) continue;
-      const key = row.group_id || 'single-' + row.id;
-      if (!groups.has(key)) groups.set(key, []);
-      groups.get(key).push(row);
-      totals.set(row.month,(totals.get(row.month) || 0) + row.cents);
-    }
-    const plans = [];
-    for (const items of groups.values()) {
-      const left = items.filter(r => r.month >= month);
-      if (!left.length) continue;
-      const now = left.filter(r => r.month === month);
-      plans.push({items, first:left[0], end:left.at(-1).invoice_due_date, now,
-        due:sum(now), balance:sum(left), count:left.length});
-    }
-    const due = totals.get(month) || 0;
-    const balance = plans.reduce((s,p) => s + p.balance,0);
-    const ending = plans.filter(p => p.end.startsWith(month));
-    const keys = Array.from({length:6},(_,i) => shiftMonthKey(month,i));
-    const peak = Math.max(1,...keys.map(k => totals.get(k) || 0));
-    el('results').innerHTML = `
-      <div class="pl-stats">
-        <div><small>Parcelas de ${short(month)}</small><b>${brl(due)}</b><small>${purchases(plans.filter(p=>p.now.length).length)} na fatura</small></div>
-        <div><small>Meses seguintes</small><b>${brl(balance-due)}</b><small>Após esta fatura</small></div>
-        <div><small>Total com esta fatura</small><b>${brl(balance)}</b><small>${purchases(plans.length)} no período</small></div>
-      </div>
-      <div class="pl-chart">${keys.map((k,i) => {
-        const value = totals.get(k) || 0;
-        return `<button data-step="${i}" aria-pressed="${!i}" aria-label="${monthKeyLabel(k)}, ${brl(value)}"><b>${brl(value)}</b><i style="height:${Math.max(value ? 3 : 0,value*100/peak)}%"></i>${short(k)}</button>`;
-      }).join('')}</div>
-      ${ending.length ? `<strong style="color:#5eead4">Última cobrança de ${purchases(ending.length)} neste mês · ${brl(ending.reduce((s,p)=>s+p.due,0))}</strong>` : ''}
-      <p>Selecione um mês no gráfico. Os saldos incluem as parcelas cadastradas com vencimento a partir do mês selecionado, sem confirmação de pagamento.</p>`;
-    const order = el('sort').value;
-    plans.sort((a,b) => order === 'end' ? a.end.localeCompare(b.end) : b[order]-a[order]);
-    const query = el('search').value.trim().toLowerCase();
-    el('list').innerHTML = plans.filter(p => p.items.some(r => (r.description || '').toLowerCase().includes(query))).map(p => {
-      const r = p.first, no = (p.now.at(-1) || r).installment_no;
-      return `<details><summary>
-        <div><b>${esc(r.description)}</b><small>${esc(r.name)} · até ${short(p.end.slice(0,7))}</small></div>
-        <div>${p.now.length ? 'Parcela' : 'Próxima'} ${esc(no)}/${esc(r.installment_total)}
-          <div class="pl-track"><i style="width:${Math.min(100,100*no/r.installment_total)}%"></i></div></div>
-        <div><small>Neste mês</small><b>${brl(p.due)}</b></div>
-        <div><small>${p.count === 1 ? 'Resta 1 parcela' : 'Restam '+p.count+' parcelas'}</small><b>${brl(p.balance)}</b></div>
+  const root = document.querySelector('#plans');
+  const cash = c => money(c/100);
+  const sum = a => a.reduce((v,t)=>v+t.cents,0);
+  const count = (n,label) => n+' '+label+(n===1?'':'s');
+  const short = m => monthKeyLabel(m).slice(0,3)+'/'+m.slice(2,4);
+  const date = d => d.slice(0,10).split('-').reverse().join('/');
+  const localDay = () => currentMonthKey()+'-'+String(new Date().getDate()).padStart(2,'0');
+  const button = (action,label,style='') => `<button type="button" data-pl="${action}" class="${style}">${label}</button>`;
+  const hint = 'Os valores seguem os vencimentos cadastrados. O app não verifica se a fatura foi paga.';
+  let cards=[], rows=[], demo=false, month=currentMonthKey(), card='', tab='open', order='due', query='', ticket=0;
+  const sample = () => [
+    ['Notebook','Violeta',4,10,320,0],['Passagens','Azul',3,5,460,0],
+    ['Cafeteira','Violeta',6,6,89.9,0],['Bicicleta','Azul',1,4,110,1]
+  ].flatMap(([description,name,no,total,amount,start],i)=>Array.from({length:total},(_,j)=>({
+    group_id:'demo'+i,description,card_id:name,installment_no:j+1,installment_total:total,amount,
+    invoice_due_date:shiftMonthKey(currentMonthKey(),start+j+1-no)+(name==='Azul'?'-15':'-08')
+  })));
+  function reset(){
+    card='';tab='open';query='';month=currentMonthKey();order='due';
+  }
+  function details(p){
+    const r=p.now[0]||p.future[0]||p.items.at(-1);
+    const done=!p.left.length, later=!p.now.length&&!done;
+    const step=Number(r.installment_no), total=Number(r.installment_total);
+    const stage=done?'Encerrada':later?'Próxima':p.future.length?'Neste mês':'Última neste mês';
+    const fill=done?100:100*Math.min(1,(step-(later?1:0))/total);
+    return `<details class="pc-buy">
+      <summary><div><b>${esc(r.description)}</b><small>${esc(r.name)} · ${done?'Até':'Termina em'} ${short(p.end)}</small></div>
+        <div><small>${stage}</small><b>${step} de ${total}</b><div class="pc-progress"><i style="width:${fill}%"></i></div></div>
+        <div><small>${later?'Em '+short(r.m):done?'Última parcela':'Em '+short(month)}</small><b>${cash(p.now.length?p.due:r.cents)}</b></div>
+        <div><small>${done?'Total registrado':count(p.future.length,'parcela')+' após '+short(month)}</small><b>${cash(done?sum(p.items):sum(p.future))}</b></div>
+        <span class="pc-link"></span>
       </summary>
-      <small>Total registrado · ${brl(sum(p.items))} · ${p.items.length} de ${esc(r.installment_total)} parcelas</small>
-      ${p.items.map(x=>`<div class="pl-line ${x.month===month?'pl-now':''}"><span>${esc(x.installment_no)}/${esc(x.installment_total)}</span><span>${esc(dateBR(x.invoice_due_date))}</span><b>${brl(x.cents)}</b></div>`).join('')}
-      </details>`;
-    }).join('') || '<p>Nenhuma compra parcelada encontrada para estes filtros.</p>';
+      <div class="pc-break"><b>${count(p.items.length,'parcela')} no cadastro · ${cash(sum(p.items))}</b>
+      <small>${p.items.length<total?'O histórico está parcial. Só entram na soma as parcelas cadastradas. ':''}${hint}</small>
+      ${p.items.map(t=>`<div class="pc-line ${t.m===month?'pc-current':''}"><span>${Number(t.installment_no)}/${Number(t.installment_total)}</span><span>${esc(date(t.invoice_due_date))}</span><span>${t.m===month?'Selecionada':t.m<month?'Anterior':'Futura'}</span><b>${cash(t.cents)}</b></div>`).join('')}</div>
+    </details>`;
+  }
+  function render(){
+    const names=new Map((demo?[]:cards).map(c=>[String(c.id),c.name]));
+    const data=(demo?sample():rows).map(x=>{
+      const id=String(x.card_id??'none');
+      if(!names.has(id)) names.set(id,demo?id:'Sem cartão vinculado');
+      return {...x,idCard:id,name:names.get(id),m:x.invoice_due_date?.slice(0,7),cents:Math.round(Number(x.amount)*100)};
+    });
+    if(!names.has(card)) card='';
+    const selected=data.filter(t=>!card||t.idCard===card);
+    const valid=selected.filter(t=>t.m).sort((a,b)=>a.invoice_due_date.localeCompare(b.invoice_due_date)||a.installment_no-b.installment_no);
+    const groups=new Map(), totals=new Map();
+    for(const t of valid){
+      const k=t.group_id||'single-'+t.id;
+      if(!groups.has(k)) groups.set(k,[]);
+      groups.get(k).push(t);
+      totals.set(t.m,(totals.get(t.m)||0)+t.cents);
+    }
+    const all=Array.from(groups.values(),items=>{
+      const now=items.filter(t=>t.m===month),future=items.filter(t=>t.m>month),left=now.concat(future);
+      return {items,now,future,left,end:items.at(-1).m,due:sum(now),balance:sum(left)};
+    });
+    const open=all.filter(p=>p.left.length),now=open.filter(p=>p.now.length),ending=now.filter(p=>!p.future.length);
+    const due=totals.get(month)||0,after=sum(valid.filter(t=>t.m>month));
+    const next=valid.find(t=>t.m>month)?.m,last=valid.at(-1)?.m;
+    const header=`<div class="pc-row"><div><h2>Compras parceladas</h2><small>${demo?'Exemplo interativo · Nenhum lançamento será salvo.':'Acompanhe suas compras em 2 ou mais parcelas.'}</small></div>
+      <div class="pc-actions">${data.length?`<select aria-label="Filtrar cartão" id="pc-card"><option value="">Todos os cartões</option>${[...names].map(([id,name])=>`<option value="${attr(id)}" ${id===card?'selected':''}>${esc(name)}</option>`).join('')}</select>`:''}
+      ${demo?button('demo','Sair do exemplo','pc-main'):cards.length?button('add','＋ Nova compra','pc-main'):'<button class="pc-main" data-open="card">＋ Cadastrar cartão</button>'}</div></div>`;
+    const warning=selected.length>valid.length?`<p>${count(selected.length-valid.length,'parcela')} sem vencimento fora da soma. Confira em Lançamentos.</p>`:'';
+    if(!valid.length){
+      root.innerHTML=header+warning+`<div class="pc-welcome"><div><span class="pc-kicker">COMO COMEÇAR</span>
+        <h3>${card?'Sem parcelas neste cartão':cards.length?'Qual foi sua primeira compra parcelada?':'Cadastre um cartão para começar'}</h3>
+        <p>${cards.length?'Em <b>Nova compra</b>, informe o valor total e em quantas vezes dividiu. Se a compra já começou, escolha a parcela que aparece na sua fatura.':'Informe os dias de fechamento e vencimento. Depois, adicione uma compra para ver a previsão das faturas.'}</p>
+        ${card?button('all','Ver todos os cartões'):''} ${button('demo','Explorar exemplo →')}</div>
+        <div class="pc-example"><span class="pc-kicker">EXEMPLO · R$ 1.200 EM 6×</span><h3>Parcela 3 de 6</h3>
+        <div class="pc-segments"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="pc-row"><div><small>Nesta fatura</small><b>R$ 200,00</b></div><div><small>Depois dela</small><b>3 × R$ 200,00</b></div></div></div></div>`;
+      return;
+    }
+    const keys=Array.from({length:6},(_,i)=>shiftMonthKey(month,i)),peak=Math.max(1,...keys.map(k=>totals.get(k)||0));
+    const tabs=[['open','Em andamento e futuras',open],['now','Neste mês',now],['end','Última parcela',ending],['past','Encerradas',all.filter(p=>!p.left.length)]];
+    const caption=ending.length?`${count(ending.length,'compra')} com última cobrança em ${short(month)} · ${cash(ending.reduce((s,p)=>s+p.due,0))}`:'';
+    root.innerHTML=header+warning+`<div class="pc-row pc-nav"><div class="pc-actions">${button('prev','‹','pc-arrow')}<b>${monthKeyLabel(month)}</b>${button('next','›','pc-arrow')}</div>${button('today','Mês atual')}</div>
+      ${!open.length?`<div class="pc-note">Nenhuma parcela a partir de ${short(month)}. ${button('last','Ver última fatura · '+short(last))}</div>`:`
+      <div class="pc-stats"><div><small>Parcelas de ${short(month)}</small><strong>${cash(due)}</strong><small>${count(now.length,'compra')} na fatura</small></div>
+      <div><small>Após essa fatura</small><strong>${cash(after)}</strong><small>${after?'Até '+short(last):'Sem parcelas futuras'}</small></div>
+      <div><small>Total incluindo ${short(month)}</small><strong>${cash(due+after)}</strong><small>${count(open.length,'compra')} no período</small></div></div>
+      ${!now.length&&next?`<div class="pc-note">A próxima cobrança é em ${short(next)}. ${button('jump','Ir para a fatura →')}</div>`:''}
+      ${caption?`<div class="pc-note">${caption} ${button('ending','Ver compras')}</div>`:''}
+      <details class="pc-forecast" open><summary>Previsão de parcelas por mês</summary>
+      <small>Escolha um mês para ver as compras daquela fatura. Compras à vista ficam de fora.</small>
+      <div class="pc-chart">${keys.map((k,i)=>{
+        const v=totals.get(k)||0;
+        return `<button data-pl="m${i}" aria-pressed="${!i}"><span>${short(k)}</span><i style="--pct:${v?Math.max(3,v*100/peak):0}%"></i><b>${cash(v)}</b></button>`;
+      }).join('')}</div></details>`}
+      <div class="pc-row"><h3>Por compra</h3><div class="pc-actions"><input type="search" id="pc-search" aria-label="Buscar compra" placeholder="Buscar compra" value="${attr(query)}">
+      <select id="pc-sort" aria-label="Ordenar por"><option value="due">Maior valor no mês</option><option value="balance">Maior saldo</option><option value="end">Terminam primeiro</option></select></div></div>
+      <div class="pc-actions pc-tabs">${tabs.map(([id,label,set])=>button('tab-'+id,label+' · '+set.length,id===tab?'pc-selected':'')).join('')}</div>
+      <div id="pc-list"></div><small>${hint}</small>`;
+    root.querySelectorAll('.pc-arrow').forEach((b,i)=>b.setAttribute('aria-label',i?'Próximo mês':'Mês anterior'));
+    root.querySelector('#pc-sort').value=order;
+    const list=()=>{
+      const set=tabs.find(t=>t[0]===tab)[2].filter(p=>p.items.some(t=>String(t.description).toLowerCase().includes(query.toLowerCase().trim())));
+      set.sort((a,b)=>order==='end'?a.end.localeCompare(b.end):b[order]-a[order]);
+      root.querySelector('#pc-list').innerHTML=set.map(details).join('')||`<p>${query?'Nenhuma compra com esse nome.':'Nenhuma compra neste filtro.'} ${button('clear','Limpar filtros')}</p>`;
+    };
+    root.querySelector('#pc-search').oninput=e=>{query=e.target.value;list()};
+    root.querySelector('#pc-sort').onchange=e=>{order=e.target.value;list()};
+    list();
+  }
+  root.onchange=e=>{if(e.target.id==='pc-card'){card=e.target.value;tab='open';query='';render()}};
+  root.onclick=e=>{
+    const a=e.target.closest('[data-pl]')?.dataset.pl;
+    if(!a)return;
+    if(a==='retry')return load(cards);
+    if(a==='add')return editor();
+    if(a==='demo'){demo=!demo;reset()}
+    else if(a==='all'){card='';tab='open';query=''}
+    else if(a==='clear'){query='';tab='open'}
+    else if(a.startsWith('tab-')) tab=a.slice(4);
+    else if(a==='ending'){tab='end';query=''}
+    else {
+      const months=(demo?sample():rows).filter(t=>!card||String(t.card_id??'none')===card).map(t=>t.invoice_due_date?.slice(0,7)).filter(Boolean).sort();
+      month=a==='today'?currentMonthKey():a==='last'?months.at(-1):a==='jump'?months.find(k=>k>month):shiftMonthKey(month,a==='prev'?-1:a==='next'?1:Number(a.slice(1)));
+      tab='open';query='';
+    }
+    render();
+    if(a==='ending')root.querySelector('.pc-tabs')?.scrollIntoView({block:'start'});
+  };
+  async function load(list){
+    const id=++ticket;
+    cards=list;demo=false;
+    if(card&&!cards.some(c=>String(c.id)===card))card='';
+    root.textContent='Buscando parcelas…';
+    try{
+      const uid=await userId(),data=[];
+      while(true){
+        const page=await sb.from('transactions').select('id,card_id,group_id,description,installment_no,installment_total,amount,invoice_due_date')
+          .eq('user_id',uid).eq('type','card').gt('installment_total',1).order('id').range(data.length,data.length+499);
+        if(id!==ticket)return;
+        if(page.error)throw page.error;
+        data.push(...page.data);
+        if(page.data.length<500)break;
+      }
+      rows=data;render();
+    }catch(err){if(id===ticket)root.innerHTML='Não foi possível carregar as parcelas. '+button('retry','Tentar novamente')}
   }
 
-  function show(data,cards) {
-    const names = new Map(cards.map(c=>[String(c.id),c.name]));
-    rows = data.filter(x=>x.invoice_due_date).map(x=>{
-      const card = String(x.card_id ?? 'none');
-      if (!names.has(card)) names.set(card,'Sem cartão vinculado');
-      return {...x,card,name:names.get(card),month:x.invoice_due_date.slice(0,7),cents:Math.round(Number(x.amount)*100)};
-    }).sort((a,b)=>a.invoice_due_date.localeCompare(b.invoice_due_date) || a.installment_no-b.installment_no);
-    const previous = el('card').value;
-    el('card').innerHTML = '<option value="">Todos os cartões</option>' + [...names].map(([id,name])=>`<option value="${esc(id)}">${esc(name)}</option>`).join('');
-    if (names.has(previous)) el('card').value = previous;
-    render();
-  }
-  root.addEventListener('click',e=>{
-    const btn = e.target.closest('[data-step]');
-    if (!btn) return;
-    const step = Number(btn.dataset.step);
-    if (!step && btn.closest('.pl-chart')) return;
-    month = step ? shiftMonthKey(month,step) : currentMonthKey();
-    render();
-  });
-  for (const id of ['card','sort','search']) el(id).addEventListener('input',render);
-  async function load(cards) {
-    const request = ++ticket;
-    root.inert = true;
-    el('results').textContent = 'Buscando parcelas…';
-    el('list').replaceChildren();
-    try {
-      const uid = await userId(), data = [];
-      while (true) {
-        const page = await sb.from('transactions')
-          .select('id,card_id,group_id,description,installment_no,installment_total,amount,invoice_due_date')
-          .eq('user_id',uid).eq('type','card').gt('installment_total',1)
-          .order('id').range(data.length,data.length+499);
-        if (request !== ticket) return;
-        if (page.error) throw page.error;
-        data.push(...page.data);
-        if (page.data.length < 500) break;
-      }
-      if (request === ticket) show(data,cards);
-    } catch {
-      if (request !== ticket) return;
-      rows = [];
-      el('results').innerHTML = 'Erro ao buscar parcelas. <button>Tentar novamente</button>';
-      el('results').querySelector('button').onclick = () => load(cards);
-    } finally {
-      if (request === ticket) root.inert = false;
+  function editor(){
+    setModal('Nova compra parcelada','CARTÕES');
+    const body=$('#modalBody');
+    body.innerHTML=`<form class="modal-form" id="pc-form">
+      <div id="pc-fields"><div class="pc-actions"><button type="button" class="pc-selected" data-mode="new">Compra nova</button><button type="button" data-mode="ongoing">Já estou pagando</button></div>
+      <p id="pc-guide"></p>
+      <div class="form-grid">
+        <label class="field">O que você comprou?<input name="description" required maxlength="150" placeholder="Ex. Notebook"></label>
+        <label class="field">Cartão<select name="card_id" required>${selectOptions(cards,card|| (cards.length===1?cards[0].id:''))}</select></label>
+        <label class="field">Valor total da compra (R$)<input name="amount" required inputmode="decimal" placeholder="1.200,00"></label>
+        <label class="field">Em quantas vezes?<input type="number" min="2" step="1" max="360" required name="installment_total" placeholder="Ex. 6"></label>
+        <label class="field" id="pc-current">Parcela na fatura de referência<input type="number" name="current_installment" min="1" value="1" required></label>
+        <label class="field" id="pc-month-field">Mês da fatura dessa parcela<input name="reference_month" type="month" value="${currentMonthKey()}" required></label>
+        <label class="field" id="pc-date-label">Data da compra<input type="date" name="transaction_date" required value="${localDay()}"></label>
+        <label class="field">Categoria<select name="category">${categoryOptions()}</select></label>
+      </div>
+      </div><div id="pc-review"></div><div id="pc-preview" aria-live="polite"></div>
+      <div class="form-actions"><button type="button" class="secondary-btn" data-close>Cancelar</button><button type="button" class="secondary-btn hidden" id="pc-back">Voltar</button><button class="primary-btn" id="pc-save">Revisar</button></div>
+    </form>`;
+    const form=$('#pc-form'),f=form.elements,preview=$('#pc-preview'),save=$('#pc-save');
+    let ongoing=false,busy=false,review=false;
+    function reviewing(on){
+      review=on;
+      $('#pc-fields').classList.toggle('hidden',on);
+      $('#pc-back').classList.toggle('hidden',!on);
+      save.textContent=on?'Salvar compra':'Revisar';
+      setModal(on?'Confirme as parcelas':'Nova compra parcelada','CARTÕES');
+      $('#pc-review').innerHTML=on?`<h3>${esc(f.description.value)}</h3><p>${esc(f.card_id.selectedOptions[0].textContent)} · ${f.installment_total.value}× · Total original de ${esc(f.amount.value)} reais</p>`:'';
+      $('#modal .modal-card').scrollTop=0;
     }
+    $('#pc-back').onclick=()=>reviewing(false);
+    function calculate(){
+      const data=Object.fromEntries(new FormData(form));
+      const c=cards.find(c=>String(c.id)===data.card_id);
+      if(ongoing && c && data.reference_month){
+        const shift=Number(c.due_day)<=Number(c.closing_day)?-1:0;
+        data.transaction_date=shiftMonthKey(data.reference_month,shift)+'-01';
+      }
+      if(ongoing && !data.reference_month){preview.textContent='Informe o mês da fatura.';return}
+      delete data.reference_month;
+      const amount=/^\d{1,3}(?:\.\d{3})+$/.test(data.amount.trim())?Number(data.amount.replaceAll('.','')):numberBR(data.amount),total=Number(data.installment_total),start=Number(data.current_installment);
+      save.disabled=true;
+      if(!c||!data.amount||!total||!data.transaction_date){preview.textContent='Preencha cartão, valor, parcelas e data para simular a compra.';return}
+      if(!/^(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d{1,2})?$|^\d+\.\d{1,2}$/.test(data.amount.trim())||!Number.isSafeInteger(Math.round(amount*100))||amount<=0){
+        preview.textContent='Use um valor como 1200 ou 1.200,00.';return
+      }
+      if(!Number.isInteger(total)||total<2||total>360||!Number.isInteger(start)||start<1||start>total){
+        preview.textContent='Use de 2 a 360 parcelas e confira se a parcela atual está dentro desse total.';return
+      }
+      const base=invoiceDueISO(data.transaction_date,Number(c.closing_day),Number(c.due_day));
+      const values=splitInstallments(amount,total,start);
+      if(values.some(([,v])=>v<=0)){preview.textContent='O valor é muito baixo para essa divisão.';return}
+      const cents=values.reduce((s,[,v])=>s+Math.round(v*100),0);
+      preview.innerHTML=`<span class="pc-kicker">PRÉVIA · ${count(values.length,'parcela')} A REGISTRAR</span>
+        <h3>${start} de ${total} · ${money(values[0][1])} em ${date(base)}</h3>
+        <p>Depois dessa fatura, restam ${cash(cents-Math.round(values[0][1]*100))}. Última parcela em ${date(addMonthsISO(base,values.length-1))}.</p>
+        ${ongoing?`<small>O app usará ${date(data.transaction_date)} como data de referência. No painel de gastos, o valor cadastrado entra nesse mês. As faturas seguem os vencimentos abaixo.</small>`:''}<details><summary>Ver vencimentos · ${cash(cents)}</summary>${values.map(([i,v])=>`<div class="pc-line"><span>${i}/${total}</span><span>${date(addMonthsISO(base,i-start))}</span><b>${money(v)}</b></div>`).join('')}</details>`;
+      save.disabled=busy;
+      return {base,payload:{...data,type:'card',amount,installment_total:total,current_installment:start}};
+    }
+    function mode(value){
+      ongoing=value==='ongoing';
+      form.querySelectorAll('[data-mode]').forEach(b=>{b.classList.toggle('pc-selected',b.dataset.mode===value);b.setAttribute('aria-pressed',String(b.dataset.mode===value))});
+      $('#pc-current').classList.toggle('hidden',!ongoing);
+      f.current_installment.value=ongoing?'':'1';
+      f.current_installment.placeholder='Ex. 3';
+      $('#pc-date-label').classList.toggle('hidden',ongoing);
+      $('#pc-month-field').classList.toggle('hidden',!ongoing);
+      f.reference_month.disabled=!ongoing;f.transaction_date.disabled=ongoing;
+      $('#pc-guide').textContent=ongoing?'Se a fatura mostra 3/6, informe 6 vezes e parcela 3. Use o valor total original. Escolha o mês de vencimento da 3ª. Só ela e as seguintes serão registradas.':'Informe o valor total, incluindo juros se houver. O cartão define a primeira fatura pelo fechamento e vencimento.';
+      calculate();
+    }
+    form.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>mode(b.dataset.mode));
+    form.oninput=calculate;
+    form.onsubmit=async e=>{
+      e.preventDefault();if(busy)return;
+      const result=calculate();if(!result)return;
+      if(!result.payload.description.trim())return toast('Informe o nome da compra.');
+      if(!review){reviewing(true);return}
+      if(rows.some(r=>String(r.card_id)===result.payload.card_id&&r.invoice_due_date===result.base&&Number(r.installment_no)===result.payload.current_installment&&String(r.description).trim().toLowerCase()===result.payload.description.trim().toLowerCase())&&!confirm('Já existe uma parcela com esse nome, cartão, número e vencimento. Deseja cadastrar outra compra?'))return;
+      busy=true;$('#pc-back').disabled=true;save.disabled=true;save.textContent='Salvando…';
+      try{await api('/api/transactions',{method:'POST',body:JSON.stringify(result.payload)})}
+      catch(err){busy=false;form.querySelector('#pc-back').disabled=false;save.disabled=false;save.textContent='Salvar compra';toast(err.message);return}
+      if(form.isConnected)closeOverlays();
+      demo=false;reset();month=result.base.slice(0,7);
+      toast('Compra salva. Exibindo a fatura de '+short(month)+'.');
+      try{await loadCards();state.calendar?.refetchEvents();if(activePageId()==='cards')root.scrollIntoView({block:'start'})}
+      catch{toast('Compra salva. Atualize a página para consultar as parcelas.')}
+    };
+    mode('new');
+    $('#modal').classList.add('open');$('#modal .modal-card').scrollTop=0;
+    f.description.focus();
   }
-  return {load,show};
+  return {load};
 })();
 
 async function loadCards() {

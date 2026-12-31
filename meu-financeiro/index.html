@@ -128,15 +128,9 @@
 #plans .pc-main{background:#7153f3;border-color:#907bff;color:white}
 #plans .pc-main:hover{background:#6042d4}
 #plans .pc-selected,#pc-form .pc-selected{color:var(--accent);border-color:#38778e;background:#113144}
-.pc-welcome,.pc-stats{display:grid;gap:14px;margin:20px 0 0;grid-template-columns:1fr 1fr;align-items:center}
-.pc-welcome>div:first-child{max-width:480px}
+.pc-stats{display:grid;gap:14px;margin:20px 0 0;grid-template-columns:1fr 1fr;align-items:center}
 .pc-kicker{font-size:11px;letter-spacing:1.25px;font-weight:750;color:var(--accent);text-transform:uppercase}
-.pc-example,.pc-stats>div,#pc-preview,.pc-break{border:1px solid #293c5d;border-radius:16px;background:#131f35;padding:18px;overflow-wrap:anywhere}
-.pc-example{background:linear-gradient(125deg,#272453,#14233c);padding:22px}
-.pc-segments{display:flex;gap:5px;margin:16px 0}
-.pc-segments i{flex:1;height:9px;border-radius:4px;background:#405075}
-.pc-segments i:nth-child(-n+2){background:#9281fc}
-.pc-segments i:nth-child(3){background:var(--accent)}
+.pc-stats>div,#pc-preview,.pc-break{border:1px solid #293c5d;border-radius:16px;background:#131f35;padding:18px;overflow-wrap:anywhere}
 .pc-nav{margin-top:15px}
 .pc-nav b{min-width:155px;text-align:center;font-size:15px}
 #plans .pc-arrow{font-size:22px;line-height:1;width:42px}
@@ -151,15 +145,22 @@
 .pc-chart{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:12px}
 #plans .pc-chart button{display:grid;gap:8px;text-align:left;min-width:0;padding:12px;background:#111d31;overflow-wrap:anywhere;font-size:13px}
 #plans .pc-chart button:is(:hover,[aria-pressed=true]){background:#163344;color:var(--accent);border-color:#358599}
-.pc-chart i,.pc-progress{height:7px;background:#31415d;border-radius:6px;overflow:hidden}
-.pc-chart i:before,.pc-progress i{content:'';display:block;height:100%;width:var(--pct);background:#a28cff;border-radius:6px}
-.pc-chart [aria-pressed=true] i:before,.pc-progress i{background:var(--accent)}
+.pc-chart i{height:7px;background:#31415d;border-radius:6px;overflow:hidden}
+.pc-chart i:before{content:'';display:block;height:100%;width:var(--pct);background:#a28cff;border-radius:6px}
+.pc-chart [aria-pressed=true] i:before{background:var(--accent)}
 .pc-tabs{margin:14px 0;scroll-margin-top:14px}
 #plans .pc-tabs button{font-size:13px;padding:8px 12px}
 .pc-buy{border-top:1px solid var(--line)}
 #plans .pc-buy summary{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr auto;gap:16px;align-items:center;padding:15px 6px;overflow-wrap:anywhere;font-weight:500}
 .pc-buy summary::-webkit-details-marker{display:none}
-.pc-progress{margin-top:8px}
+.pc-store{display:block;color:var(--accent);font-size:12px;font-weight:750;letter-spacing:.06em;margin-bottom:5px;overflow-wrap:anywhere}
+.pc-tiles{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.pc-tile{width:24px;height:24px;display:grid;place-items:center;border-radius:5px;font-size:11px;font-weight:650;background:#1b2940;color:#bac9df;border:1px solid #41516b}
+.pc-tile-past{background:#453879;border-color:#7868c2;color:#eeeaff}
+.pc-tile-current{background:#60e3ed;border-color:#97f8ff;color:#072635;font-weight:850}
+.pc-tile-missing{background:transparent;border-style:dashed;color:#96a6bf}
+.pc-buy summary>div{min-width:0}
+.pc-tiles:has(:nth-child(25)) .pc-tile{width:21px;height:21px;font-size:10px}
 .pc-link{color:var(--accent);font-size:13px}
 .pc-link:after{content:'Ver parcelas ↓'}
 .pc-buy[open] .pc-link:after{content:'Recolher ↑'}
@@ -172,7 +173,6 @@
 #pc-preview{margin:15px 0;color:#d6e2f2;font-size:14px}
 #pc-save:disabled{opacity:.5;cursor:default}
 @container(max-width:800px){
- .pc-welcome{grid-template-columns:1fr}
  .pc-chart{grid-template-columns:repeat(3,minmax(0,1fr))}
  #plans .pc-buy summary{grid-template-columns:1fr 1fr;gap:8px}
  .pc-link{grid-column:1/-1}
@@ -1083,14 +1083,7 @@ const plansPanel = (() => {
   const localDay = () => currentMonthKey()+'-'+String(new Date().getDate()).padStart(2,'0');
   const button = (action,label,style='') => `<button type="button" data-pl="${action}" class="${style}">${label}</button>`;
   const hint = 'Os valores seguem os vencimentos cadastrados. O app não verifica se a fatura foi paga.';
-  let cards=[], rows=[], demo=false, month=currentMonthKey(), card='', tab='open', order='due', query='', ticket=0;
-  const sample = () => [
-    ['Notebook','Violeta',4,10,320,0],['Passagens','Azul',3,5,460,0],
-    ['Cafeteira','Violeta',6,6,89.9,0],['Bicicleta','Azul',1,4,110,1]
-  ].flatMap(([description,name,no,total,amount,start],i)=>Array.from({length:total},(_,j)=>({
-    group_id:'demo'+i,description,card_id:name,installment_no:j+1,installment_total:total,amount,
-    invoice_due_date:shiftMonthKey(currentMonthKey(),start+j+1-no)+(name==='Azul'?'-15':'-08')
-  })));
+  let cards=[], rows=[], month=currentMonthKey(), card='', tab='open', order='due', query='', ticket=0;
   function reset(){
     card='';tab='open';query='';month=currentMonthKey();order='due';
   }
@@ -1099,10 +1092,17 @@ const plansPanel = (() => {
     const done=!p.left.length, later=!p.now.length&&!done;
     const step=Number(r.installment_no), total=Number(r.installment_total);
     const stage=done?'Encerrada':later?'Próxima':p.future.length?'Neste mês':'Última neste mês';
-    const fill=done?100:100*Math.min(1,(step-(later?1:0))/total);
+    const store=r.store||p.items.find(t=>t.store)?.store;
+    const byNo=new Map(p.items.map(t=>[Number(t.installment_no),t]));
+    const squares=Array.from({length:total},(_,i)=>{
+      const t=byNo.get(i+1);
+      const cls=!t?'missing':t.m===month?'current':t.m<month?'past':'future';
+      const tip=t?date(t.invoice_due_date)+' · '+cash(t.cents):'Sem lançamento cadastrado';
+      return `<span class="pc-tile pc-tile-${cls}" title="Parcela ${i+1} · ${attr(tip)}">${i+1}</span>`;
+    }).join('');
     return `<details class="pc-buy">
-      <summary><div><b>${esc(r.description)}</b><small>${esc(r.name)} · ${done?'Até':'Termina em'} ${short(p.end)}</small></div>
-        <div><small>${stage}</small><b>${step} de ${total}</b><div class="pc-progress"><i style="width:${fill}%"></i></div></div>
+      <summary><div>${store?`<span class="pc-store">${esc(store)}</span>`:''}<b>${esc(r.description)}</b><small>${esc(r.name)} · ${done?'Até':'Termina em'} ${short(p.end)}</small></div>
+        <div><small>${stage}</small><b>${step} de ${total}</b><div class="pc-tiles">${squares}</div></div>
         <div><small>${later?'Em '+short(r.m):done?'Última parcela':'Em '+short(month)}</small><b>${cash(p.now.length?p.due:r.cents)}</b></div>
         <div><small>${done?'Total registrado':count(p.future.length,'parcela')+' após '+short(month)}</small><b>${cash(done?sum(p.items):sum(p.future))}</b></div>
         <span class="pc-link"></span>
@@ -1113,11 +1113,12 @@ const plansPanel = (() => {
     </details>`;
   }
   function render(){
-    const names=new Map((demo?[]:cards).map(c=>[String(c.id),c.name]));
-    const data=(demo?sample():rows).map(x=>{
+    const names=new Map(cards.map(c=>[String(c.id),c.name]));
+    const data=rows.map(x=>{
       const id=String(x.card_id??'none');
-      if(!names.has(id)) names.set(id,demo?id:'Sem cartão vinculado');
-      return {...x,idCard:id,name:names.get(id),m:x.invoice_due_date?.slice(0,7),cents:Math.round(Number(x.amount)*100)};
+      if(!names.has(id)) names.set(id,'Sem cartão vinculado');
+      const store=String(x.notes||'').match(/^Loja:[ \t]*(.+)$/im)?.[1].trim().toLocaleUpperCase('pt-BR')||'';
+      return {...x,store,idCard:id,name:names.get(id),m:x.invoice_due_date?.slice(0,7),cents:Math.round(Number(x.amount)*100)};
     });
     if(!names.has(card)) card='';
     const selected=data.filter(t=>!card||t.idCard===card);
@@ -1136,18 +1137,13 @@ const plansPanel = (() => {
     const open=all.filter(p=>p.left.length),now=open.filter(p=>p.now.length),ending=now.filter(p=>!p.future.length);
     const due=totals.get(month)||0,after=sum(valid.filter(t=>t.m>month));
     const next=valid.find(t=>t.m>month)?.m,last=valid.at(-1)?.m;
-    const header=`<div class="pc-row"><div><h2>Compras parceladas</h2><small>${demo?'Exemplo interativo · Nenhum lançamento será salvo.':'Acompanhe suas compras em 2 ou mais parcelas.'}</small></div>
+    const header=`<div class="pc-row"><div><h2>Compras parceladas</h2><small>Acompanhe suas compras em 2 ou mais parcelas.</small></div>
       <div class="pc-actions">${data.length?`<select aria-label="Filtrar cartão" id="pc-card"><option value="">Todos os cartões</option>${[...names].map(([id,name])=>`<option value="${attr(id)}" ${id===card?'selected':''}>${esc(name)}</option>`).join('')}</select>`:''}
-      ${demo?button('demo','Sair do exemplo','pc-main'):cards.length?button('add','＋ Nova compra','pc-main'):'<button class="pc-main" data-open="card">＋ Cadastrar cartão</button>'}</div></div>`;
+      ${cards.length?button('add','＋ Nova compra','pc-main'):'<button class="pc-main" data-open="card">＋ Cadastrar cartão</button>'}</div></div>`;
     const warning=selected.length>valid.length?`<p>${count(selected.length-valid.length,'parcela')} sem vencimento fora da soma. Confira em Lançamentos.</p>`:'';
     if(!valid.length){
-      root.innerHTML=header+warning+`<div class="pc-welcome"><div><span class="pc-kicker">COMO COMEÇAR</span>
-        <h3>${card?'Sem parcelas neste cartão':cards.length?'Qual foi sua primeira compra parcelada?':'Cadastre um cartão para começar'}</h3>
-        <p>${cards.length?'Em <b>Nova compra</b>, informe o valor total e em quantas vezes dividiu. Se a compra já começou, escolha a parcela que aparece na sua fatura.':'Informe os dias de fechamento e vencimento. Depois, adicione uma compra para ver a previsão das faturas.'}</p>
-        ${card?button('all','Ver todos os cartões'):''} ${button('demo','Explorar exemplo →')}</div>
-        <div class="pc-example"><span class="pc-kicker">EXEMPLO · R$ 1.200 EM 6×</span><h3>Parcela 3 de 6</h3>
-        <div class="pc-segments"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="pc-row"><div><small>Nesta fatura</small><b>R$ 200,00</b></div><div><small>Depois dela</small><b>3 × R$ 200,00</b></div></div></div></div>`;
+      root.innerHTML=header+warning+`<div class="pc-welcome"><p>${card?'Sem parcelas neste cartão.':cards.length?'Nenhuma compra parcelada cadastrada. Use <b>Nova compra</b> para começar.':'Cadastre um cartão para adicionar compras parceladas.'}</p>
+        ${card?button('all','Ver todos os cartões'):''}</div>`;
       return;
     }
     const keys=Array.from({length:6},(_,i)=>shiftMonthKey(month,i)),peak=Math.max(1,...keys.map(k=>totals.get(k)||0));
@@ -1166,14 +1162,14 @@ const plansPanel = (() => {
         const v=totals.get(k)||0;
         return `<button data-pl="m${i}" aria-pressed="${!i}"><span>${short(k)}</span><i style="--pct:${v?Math.max(3,v*100/peak):0}%"></i><b>${cash(v)}</b></button>`;
       }).join('')}</div></details>`}
-      <div class="pc-row"><h3>Por compra</h3><div class="pc-actions"><input type="search" id="pc-search" aria-label="Buscar compra" placeholder="Buscar compra" value="${attr(query)}">
+      <div class="pc-row"><h3>Por compra</h3><div class="pc-actions"><input type="search" id="pc-search" aria-label="Buscar compra ou loja" placeholder="Buscar compra ou loja" value="${attr(query)}">
       <select id="pc-sort" aria-label="Ordenar por"><option value="due">Maior valor no mês</option><option value="balance">Maior saldo</option><option value="end">Terminam primeiro</option></select></div></div>
       <div class="pc-actions pc-tabs">${tabs.map(([id,label,set])=>button('tab-'+id,label+' · '+set.length,id===tab?'pc-selected':'')).join('')}</div>
       <div id="pc-list"></div><small>${hint}</small>`;
     root.querySelectorAll('.pc-arrow').forEach((b,i)=>b.setAttribute('aria-label',i?'Próximo mês':'Mês anterior'));
     root.querySelector('#pc-sort').value=order;
     const list=()=>{
-      const set=tabs.find(t=>t[0]===tab)[2].filter(p=>p.items.some(t=>String(t.description).toLowerCase().includes(query.toLowerCase().trim())));
+      const set=tabs.find(t=>t[0]===tab)[2].filter(p=>p.items.some(t=>(t.description+' '+t.store).toLowerCase().includes(query.toLowerCase().trim())));
       set.sort((a,b)=>order==='end'?a.end.localeCompare(b.end):b[order]-a[order]);
       root.querySelector('#pc-list').innerHTML=set.map(details).join('')||`<p>${query?'Nenhuma compra com esse nome.':'Nenhuma compra neste filtro.'} ${button('clear','Limpar filtros')}</p>`;
     };
@@ -1187,13 +1183,12 @@ const plansPanel = (() => {
     if(!a)return;
     if(a==='retry')return load(cards);
     if(a==='add')return editor();
-    if(a==='demo'){demo=!demo;reset()}
-    else if(a==='all'){card='';tab='open';query=''}
+    if(a==='all'){card='';tab='open';query=''}
     else if(a==='clear'){query='';tab='open'}
     else if(a.startsWith('tab-')) tab=a.slice(4);
     else if(a==='ending'){tab='end';query=''}
     else {
-      const months=(demo?sample():rows).filter(t=>!card||String(t.card_id??'none')===card).map(t=>t.invoice_due_date?.slice(0,7)).filter(Boolean).sort();
+      const months=rows.filter(t=>!card||String(t.card_id??'none')===card).map(t=>t.invoice_due_date?.slice(0,7)).filter(Boolean).sort();
       month=a==='today'?currentMonthKey():a==='last'?months.at(-1):a==='jump'?months.find(k=>k>month):shiftMonthKey(month,a==='prev'?-1:a==='next'?1:Number(a.slice(1)));
       tab='open';query='';
     }
@@ -1202,13 +1197,13 @@ const plansPanel = (() => {
   };
   async function load(list){
     const id=++ticket;
-    cards=list;demo=false;
+    cards=list;
     if(card&&!cards.some(c=>String(c.id)===card))card='';
     root.textContent='Buscando parcelas…';
     try{
       const uid=await userId(),data=[];
       while(true){
-        const page=await sb.from('transactions').select('id,card_id,group_id,description,installment_no,installment_total,amount,invoice_due_date')
+        const page=await sb.from('transactions').select('id,card_id,group_id,description,notes,installment_no,installment_total,amount,invoice_due_date')
           .eq('user_id',uid).eq('type','card').gt('installment_total',1).order('id').range(data.length,data.length+499);
         if(id!==ticket)return;
         if(page.error)throw page.error;
@@ -1227,6 +1222,7 @@ const plansPanel = (() => {
       <p id="pc-guide"></p>
       <div class="form-grid">
         <label class="field">O que você comprou?<input name="description" required maxlength="150" placeholder="Ex. Notebook"></label>
+        <label class="field">Loja (opcional)<input name="store" maxlength="90" placeholder="Amazon, Magalu…" autocomplete="organization"></label>
         <label class="field">Cartão<select name="card_id" required>${selectOptions(cards,card|| (cards.length===1?cards[0].id:''))}</select></label>
         <label class="field">Valor total da compra (R$)<input name="amount" required inputmode="decimal" placeholder="1.200,00"></label>
         <label class="field">Em quantas vezes?<input type="number" min="2" step="1" max="360" required name="installment_total" placeholder="Ex. 6"></label>
@@ -1246,7 +1242,7 @@ const plansPanel = (() => {
       $('#pc-back').classList.toggle('hidden',!on);
       save.textContent=on?'Salvar compra':'Revisar';
       setModal(on?'Confirme as parcelas':'Nova compra parcelada','CARTÕES');
-      $('#pc-review').innerHTML=on?`<h3>${esc(f.description.value)}</h3><p>${esc(f.card_id.selectedOptions[0].textContent)} · ${f.installment_total.value}× · Total original de ${esc(f.amount.value)} reais</p>`:'';
+      $('#pc-review').innerHTML=on?`<h3>${esc(f.description.value)}</h3>${f.store.value.trim()?`<span class="pc-store">${esc(f.store.value.trim().toLocaleUpperCase('pt-BR'))}</span>`:''}<p>${esc(f.card_id.selectedOptions[0].textContent)} · ${f.installment_total.value}× · Total original de ${esc(f.amount.value)} reais</p>`:'';
       $('#modal .modal-card').scrollTop=0;
     }
     $('#pc-back').onclick=()=>reviewing(false);
@@ -1259,6 +1255,8 @@ const plansPanel = (() => {
       }
       if(ongoing && !data.reference_month){preview.textContent='Informe o mês da fatura.';return}
       delete data.reference_month;
+      data.notes=data.store.trim()?'Loja: '+data.store.trim():'';
+      delete data.store;
       const amount=/^\d{1,3}(?:\.\d{3})+$/.test(data.amount.trim())?Number(data.amount.replaceAll('.','')):numberBR(data.amount),total=Number(data.installment_total),start=Number(data.current_installment);
       save.disabled=true;
       if(!c||!data.amount||!total||!data.transaction_date){preview.textContent='Preencha cartão, valor, parcelas e data para simular a compra.';return}
@@ -1303,7 +1301,7 @@ const plansPanel = (() => {
       try{await api('/api/transactions',{method:'POST',body:JSON.stringify(result.payload)})}
       catch(err){busy=false;form.querySelector('#pc-back').disabled=false;save.disabled=false;save.textContent='Salvar compra';toast(err.message);return}
       if(form.isConnected)closeOverlays();
-      demo=false;reset();month=result.base.slice(0,7);
+      reset();month=result.base.slice(0,7);
       toast('Compra salva. Exibindo a fatura de '+short(month)+'.');
       try{await loadCards();state.calendar?.refetchEvents();if(activePageId()==='cards')root.scrollIntoView({block:'start'})}
       catch{toast('Compra salva. Atualize a página para consultar as parcelas.')}
